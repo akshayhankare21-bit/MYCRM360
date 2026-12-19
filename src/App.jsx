@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react'
-import GlobalStyles from './components/GlobalStyles'
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import { Problem, Solution } from './components/ProblemSolution'
-import TestPrep from './components/TestPrep'
-import ParentApp from './components/ParentApp'
-import Modules from './components/Modules'
+import { Nav, Hero } from './components/Top'
+import { Day, Tour } from './components/Product'
+import { TestPrep, ParentApp, Modules } from './components/Spotlights'
 import Pricing from './components/Pricing'
-import { Stats, SmsOffer, Results, About, FinalCta, Footer, Toast } from './components/Sections'
+import { Outcomes, About, Faq, Final, Footer, Toast } from './components/Bottom'
 
 export default function App() {
   const [toast, setToast] = useState(null)
@@ -32,21 +28,19 @@ export default function App() {
 
   return (
     <>
-      <GlobalStyles />
       <Nav />
       <main>
         <Hero />
-        <Problem />
-        <Solution />
+        <Day />
+        <Tour />
         <TestPrep />
         <ParentApp />
         <Modules />
-        <Stats />
+        <Outcomes />
         <Pricing />
-        <SmsOffer />
-        <Results />
         <About />
-        <FinalCta />
+        <Faq />
+        <Final />
       </main>
       <Footer />
       <Toast toast={toast} onClose={() => setToast(null)} />

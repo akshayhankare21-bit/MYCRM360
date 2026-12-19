@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
-import { v } from '../theme'
-import { Badge, Section, H2, Check } from './common'
+import Icon from './Icon'
+import { useReveal } from '../reveal'
 
 const PLANS = [
   {
@@ -11,7 +11,7 @@ const PLANS = [
     cta: 'Start Free Trial', ctaHref: 'mailto:support@mycrm360.in?subject=Starter%20Trial%20Request',
   },
   {
-    id: 'growth', name: 'Growth', icon: '🚀', color: v.blue, colorSoft: 'rgba(26,86,219,0.12)', colorBorder: 'rgba(26,86,219,0.35)',
+    id: 'growth', name: 'Growth', icon: '🚀', color: '#1a56db', colorSoft: 'rgba(26,86,219,0.12)', colorBorder: 'rgba(26,86,219,0.35)',
     monthlyBase: 2499, annualBase: 1999, popular: true, students: 'Up to 500 students', extra: '₹12/extra student',
     sms: '2,000 SMS/month', smsBadge: null, biometric: '2 devices', whatsapp: true, multiBranch: false,
     features: ['Everything in Starter', 'Up to 500 students', 'Biometric attendance (2 devices)', '2,000 SMS/month', 'WhatsApp notifications', 'Staff attendance & payroll', 'Batch & schedule management', 'Advanced analytics'],
@@ -165,114 +165,92 @@ function PayButton({ plan, annual }) {
   return (
     <div>
       {canAutoRenew && (
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, fontSize: 12.5, color: v.textMid, cursor: 'pointer', userSelect: 'none' }}>
-          <input type="checkbox" checked={autoRenew} onChange={(e) => setAutoRenew(e.target.checked)} style={{ width: 14, height: 14, cursor: 'pointer' }} />
-          🔁 Auto-renew (bills automatically each month, cancel anytime)
+        <label className="autorenew">
+          <input type="checkbox" checked={autoRenew} onChange={(e) => setAutoRenew(e.target.checked)} />
+          Auto-renew (bills automatically, cancel anytime)
         </label>
       )}
-      <button
-        className="rzp-btn-pay"
-        onClick={pay}
-        disabled={loading}
-        style={{
-          background: popular ? `linear-gradient(135deg,${plan.color},${v.blueBright})` : `${plan.color}14`,
-          color: popular ? '#fff' : plan.color,
-          border: popular ? 'none' : `2px solid ${plan.color}55`,
-          boxShadow: popular ? `0 6px 24px ${plan.color}55` : 'none',
-        }}
-      >
+      <button className={`btn btn-block ${popular ? 'btn-pink' : 'btn-ink'}`} onClick={pay} disabled={loading}>
         {loading ? (
-          <><div className="rzp-spinner" /> Processing…</>
+          <><span className="spinner" /> Processing…</>
         ) : showAutoRenew ? (
-          <>🔁 Auto-renew ₹{(AUTORENEW_DISPLAY[plan.id] || 0).toLocaleString('en-IN')}<span style={{ fontSize: 12, opacity: 0.8 }}>/mo incl. GST</span></>
+          <>Auto-renew ₹{(AUTORENEW_DISPLAY[plan.id] || 0).toLocaleString('en-IN')}/mo incl. GST</>
         ) : (
-          <>💳 Pay ₹{Math.round((annual ? plan.annualBase : plan.monthlyBase) * 1.18).toLocaleString('en-IN')}<span style={{ fontSize: 12, opacity: 0.8 }}>/mo incl. GST</span></>
+          <>Pay ₹{Math.round((annual ? plan.annualBase : plan.monthlyBase) * 1.18).toLocaleString('en-IN')}/mo incl. GST</>
         )}
       </button>
     </div>
   )
 }
 
+const SMS_USES = [
+  ['Welcome every new student', '~100'],
+  ['Fee due reminders', '~2,000'],
+  ['Test result alerts', '~1,500'],
+  ['Schedule and holiday updates', '~1,400'],
+]
+
 export default function Pricing() {
   const [annual, setAnnual] = useState(false)
+  const ref = useReveal()
   return (
-    <div style={{ background: `linear-gradient(180deg,${v.bg} 0%,${v.surfaceBlue} 100%)` }} id="pricing">
-      <Section>
-        <div style={{ textAlign: 'center', marginBottom: 52 }}>
-          <Badge>Simple Pricing</Badge>
-          <H2>
-            Pick the Plan That <span style={{ color: v.blue }}>Fits Your Institute</span>
-          </H2>
-          <p style={{ fontSize: 17, color: v.textMid, maxWidth: 520, margin: '0 auto 32px', lineHeight: 1.65 }}>All plans include a free onboarding session. No hidden charges. Cancel anytime.</p>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 0, background: v.surface, border: `1.5px solid ${v.border}`, borderRadius: 12, padding: 4, boxShadow: '0 2px 12px rgba(26,86,219,0.08)' }}>
-            <button className="pricing-toggle-btn" style={{ background: annual ? 'transparent' : v.blue, color: annual ? v.textDim : '#fff' }} onClick={() => setAnnual(false)}>Monthly</button>
-            <button className="pricing-toggle-btn" style={{ background: annual ? v.blue : 'transparent', color: annual ? '#fff' : v.textDim, position: 'relative' }} onClick={() => setAnnual(true)}>
-              Annual
-              <span style={{ position: 'absolute', top: -10, right: -6, background: '#059669', color: '#fff', fontSize: 9, fontWeight: 800, borderRadius: 99, padding: '2px 6px', letterSpacing: '0.05em' }}>SAVE 19%</span>
-            </button>
+    <section className="band band-mist" id="pricing">
+      <div className="wrap reveal" ref={ref}>
+        <div className="head center">
+          <p className="eyebrow">Pricing</p>
+          <h2 className="h-lg">Simple plans. Free onboarding. Cancel anytime.</h2>
+          <div className="toggle" role="group" aria-label="Billing period">
+            <button className={annual ? '' : 'on'} aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button>
+            <button className={annual ? 'on' : ''} aria-pressed={annual} onClick={() => setAnnual(true)}>Annual<em>Save 19%</em></button>
           </div>
         </div>
 
-        <div className="pricing-three" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 20, alignItems: 'start', marginBottom: 60 }}>
+        <div className="plans">
           {PLANS.map((p) => {
             const price = annual ? p.annualBase : p.monthlyBase
-            const withGst = Math.round(price * 1.18)
             return (
-              <div key={p.id} className="pricing-card" style={{ background: p.popular ? `linear-gradient(160deg,${v.bgDeep} 0%,${v.bgDeepAlt} 100%)` : v.surface, border: p.popular ? `2px solid ${p.color}` : `1.5px solid ${v.border}`, borderRadius: 24, overflow: 'hidden', boxShadow: p.popular ? `0 20px 60px rgba(26,86,219,0.28), 0 0 0 1px ${p.color}55` : '0 4px 20px rgba(26,86,219,0.06)', position: 'relative' }}>
-                {p.popular && (
-                  <div style={{ background: `linear-gradient(90deg,${p.color},#60a5fa)`, textAlign: 'center', padding: '8px 0', fontSize: 12, fontWeight: 800, color: '#fff', letterSpacing: '0.08em' }}>⭐ MOST POPULAR</div>
-                )}
-                <div style={{ padding: '28px 28px 32px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-                    <div style={{ width: 48, height: 48, borderRadius: 14, background: p.colorSoft, border: `1px solid ${p.colorBorder}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>{p.icon}</div>
-                    <div>
-                      <div style={{ fontFamily: 'Fraunces,serif', fontSize: 22, fontWeight: 900, color: p.popular ? v.textLight : v.textDark }}>{p.name}</div>
-                      <div style={{ fontSize: 12, color: p.popular ? 'rgba(147,197,253,0.6)' : v.textDim, fontWeight: 600 }}>{p.students}</div>
-                    </div>
-                  </div>
-                  <div style={{ marginBottom: 6 }}>
-                    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4 }}>
-                      <span style={{ fontFamily: 'Fraunces,serif', fontSize: 'clamp(32px,4vw,44px)', fontWeight: 900, color: p.popular ? '#60a5fa' : p.color, lineHeight: 1 }}>₹{price.toLocaleString('en-IN')}</span>
-                      <span style={{ fontSize: 14, color: p.popular ? 'rgba(147,197,253,0.55)' : v.textDim, paddingBottom: 6, fontWeight: 600 }}>/mo + GST</span>
-                    </div>
-                    <div style={{ fontSize: 13, color: p.popular ? 'rgba(147,197,253,0.5)' : v.textDim, marginTop: 4, fontWeight: 600 }}>
-                      ₹{withGst.toLocaleString('en-IN')}/mo incl. GST
-                      {annual && <span style={{ marginLeft: 8, color: '#059669', fontWeight: 800, fontSize: 12 }}>✦ Annual deal</span>}
-                    </div>
-                    <div style={{ fontSize: 12, color: p.popular ? 'rgba(147,197,253,0.4)' : '#94a3b8', marginTop: 3, fontWeight: 500 }}>Extra: {p.extra}</div>
-                  </div>
-                  {p.smsBadge && (
-                    <div style={{ background: 'rgba(5,150,105,0.12)', border: '1px solid rgba(5,150,105,0.3)', borderRadius: 10, padding: '8px 12px', marginTop: 12, marginBottom: 4 }}>
-                      <span style={{ fontSize: 12, color: '#059669', fontWeight: 800 }}>🎁 {p.smsBadge}</span>
-                    </div>
-                  )}
-                  <div style={{ height: 1, background: p.popular ? 'rgba(255,255,255,0.08)' : v.border, margin: '20px 0' }} />
-                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 28 }}>
-                    {p.features.map((f) => (
-                      <li key={f} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                        <Check color={p.color} />
-                        <span style={{ fontSize: 13.5, color: p.popular ? '#93c5fd' : v.textMid, lineHeight: 1.55, fontWeight: 500 }}>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 24 }}>
-                    {[`📱 ${p.biometric}`, p.whatsapp ? '✅ WhatsApp' : '❌ WhatsApp', p.multiBranch ? '✅ Multi-Branch' : '❌ Multi-Branch'].map((t) => (
-                      <span key={t} style={{ fontSize: 11, fontWeight: 700, background: p.popular ? 'rgba(255,255,255,0.07)' : v.blueSoft, border: `1px solid ${p.popular ? 'rgba(255,255,255,0.12)' : v.border}`, color: p.popular ? '#93c5fd' : v.textMid, borderRadius: 99, padding: '4px 10px' }}>{t}</span>
-                    ))}
-                  </div>
-                  {p.id === 'starter' || p.id === 'growth' ? (
-                    <PayButton plan={p} annual={annual} />
-                  ) : (
-                    <a href={p.ctaHref} target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ width: '100%', justifyContent: 'center' }}>📞 {p.cta}</a>
-                  )}
+              <div key={p.id} className={`plan ${p.popular ? 'pop' : ''}`}>
+                {p.popular && <span className="plan-badge">Most popular</span>}
+                <h3>{p.name}</h3>
+                <p className="who">{p.students}</p>
+                <div className="price"><b>₹{price.toLocaleString('en-IN')}</b><span>/mo + GST</span></div>
+                <p className="gst">₹{Math.round(price * 1.18).toLocaleString('en-IN')}/mo incl. GST{annual ? ' · billed annually' : ''} · Extra: {p.extra}</p>
+                {p.smsBadge && <div className="gift">+ 5,000 free intro SMS in month 1</div>}
+                <hr />
+                <ul className="ticks">
+                  {p.features.map((f) => <li key={f}><Icon name="check" size={18} stroke={2.4} />{f}</li>)}
+                </ul>
+                <div className="chips">
+                  <span className="chip yes">{p.biometric}</span>
+                  <span className={`chip ${p.whatsapp ? 'yes' : ''}`}>{p.whatsapp ? 'WhatsApp' : 'No WhatsApp'}</span>
+                  <span className={`chip ${p.multiBranch ? 'yes' : ''}`}>{p.multiBranch ? 'Multi-branch' : 'Single branch'}</span>
                 </div>
+                {p.id === 'starter' || p.id === 'growth' ? (
+                  <PayButton plan={p} annual={annual} />
+                ) : (
+                  <a href={p.ctaHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-block">{p.cta}</a>
+                )}
               </div>
             )
           })}
         </div>
-        <p style={{ textAlign: 'center', fontSize: 13, color: v.textDim, marginTop: -32, marginBottom: 0 }}>* All prices exclude GST (18%). GST applicable as per Indian tax laws.</p>
-        <p style={{ textAlign: 'center', fontSize: 13, color: v.textDim, marginTop: 8 }}>Test-paper AI credits, extra messaging packs, the branded parent app and biometric devices are available as add-ons — <a href="https://wa.me/917218181914?text=I%20want%20to%20know%20about%20add-ons" target="_blank" rel="noopener noreferrer" style={{ color: v.blue, fontWeight: 700 }}>ask for a quote</a>.</p>
-      </Section>
-    </div>
+
+        <div className="price-notes">
+          <span>All prices exclude 18% GST.</span>
+          <span>AI test-paper credits, extra message packs, the branded parent app and biometric devices are available as add-ons — <a href="https://wa.me/917218181914?text=I%20want%20to%20know%20about%20add-ons" target="_blank" rel="noopener noreferrer">ask for a quote</a>.</span>
+        </div>
+
+        <div className="offer">
+          <div>
+            <h3>Starter intro offer: <b>5,000 free SMS</b> in month one.</h3>
+            <p>On top of the regular 500 a month — 5,500 messages to make a strong first impression. New Starter subscribers only · one-time credit · no card needed.</p>
+          </div>
+          <div className="offer-uses">
+            {SMS_USES.map(([l, n]) => <div key={l}><span>{l}</span><b>{n}</b></div>)}
+          </div>
+          <a href="mailto:support@mycrm360.in?subject=Starter%20Trial%20Request" className="btn btn-pink">Claim the offer</a>
+        </div>
+      </div>
+    </section>
   )
 }

@@ -28,16 +28,15 @@ npx wrangler pages deploy dist --project-name <your-pages-project> --branch main
 ```
 index.html                 SEO meta tags
 public/                    favicon, robots.txt, sitemap.xml, legal pages (copied as-is to dist/)
-src/theme.js               colours + shared links (WhatsApp, trial, login)
+src/styles.css             all styling (Hanken Grotesk; deep sea #0a2540, sky #8fd3ff, pink #ff5c8a)
+src/theme.js               shared links (WhatsApp, trial, login)
 src/components/
-  Nav.jsx                  top bar + mobile menu
-  Hero.jsx
-  ProblemSolution.jsx      problem cards + core feature cards
-  TestPrep.jsx             JEE / NEET / MHT-CET / Board paper generator section
-  ParentApp.jsx            white-label parent app section
-  Modules.jsx              admissions, fees, payroll, academics, behaviour, reports
-  Pricing.jsx              plans + Razorpay checkout (talks to https://pay.mycrm360.in)
-  Sections.jsx             stats, SMS offer, results, about, final CTA, footer, payment toast
+  Top.jsx                  nav, mobile menu, hero with dashboard mock-up, stats strip
+  Product.jsx              "a day with myCRM360" timeline + tabbed product tour
+  Spotlights.jsx           Test Prep (exam switcher), Parent App (phone mock-up), modules grid
+  Pricing.jsx              plans, intro SMS offer + Razorpay checkout (talks to https://pay.mycrm360.in)
+  Bottom.jsx               before/after, about, FAQ, final CTA, footer, payment toast
+  Icon.jsx                 line icons
 ```
 
 ## Payments — check before going live
