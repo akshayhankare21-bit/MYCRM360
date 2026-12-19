@@ -12,9 +12,9 @@ const LINKS = [
 
 export function Logo() {
   return (
-    <a href="#" className="logo" aria-label="myCRM360 home">
+    <a href="#" className="logo" aria-label="MYCRM360.in home">
       <span className="logo-mark">M</span>
-      <span>myCRM<span>360</span></span>
+      <span>MYCRM360<span>.in</span></span>
     </a>
   )
 }
@@ -77,7 +77,7 @@ export function Hero() {
             <p className="hero-note">7-day free trial · No card needed · Onboarding included</p>
           </div>
           <div className="hero-shot">
-            <div className="window" role="img" aria-label="myCRM360 dashboard showing fees, attendance and a live attendance feed">
+            <div className="window" role="img" aria-label="MYCRM360.in dashboard showing fees, attendance and a live attendance feed">
               <div className="window-bar"><i /><i /><i /><em>admin.mycrm360.in</em><span className="win-note">Sample data</span></div>
               <div className="dash">
                 <div className="dash-side">

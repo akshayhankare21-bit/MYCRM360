@@ -61,7 +61,7 @@ function PayButton({ plan, annual }) {
         const options = {
           key: data.keyId,
           subscription_id: data.subscriptionId,
-          name: 'myCRM360',
+          name: 'MYCRM360.in',
           description: `${plan.name} Plan — Auto-renewing Subscription`,
           image: 'https://mycrm360.in/favicon.ico',
           handler: async function (resp) {
@@ -81,7 +81,7 @@ function PayButton({ plan, annual }) {
                 return
               }
               toast({ type: 'success', message: `${plan.name} auto-renewing subscription activated! You will receive a confirmation on WhatsApp shortly.`, paymentId: resp.razorpay_payment_id })
-              const msg = encodeURIComponent(`✅ Subscription Activated!\n\nPlan: myCRM360 ${plan.name} (Auto-renew)\nSubscription ID: ${resp.razorpay_subscription_id}\nPayment ID: ${resp.razorpay_payment_id}\n\nPlease activate my account.`)
+              const msg = encodeURIComponent(`✅ Subscription Activated!\n\nPlan: MYCRM360.in ${plan.name} (Auto-renew)\nSubscription ID: ${resp.razorpay_subscription_id}\nPayment ID: ${resp.razorpay_payment_id}\n\nPlease activate my account.`)
               setTimeout(() => window.open(`https://wa.me/917218181914?text=${msg}`, '_blank'), 1200)
             } catch {
               setLoading(false)
@@ -113,7 +113,7 @@ function PayButton({ plan, annual }) {
         amount: order.amount,
         currency: order.currency,
         order_id: order.orderId,
-        name: 'myCRM360',
+        name: 'MYCRM360.in',
         description: `${plan.name} Plan — ${billing} Subscription`,
         image: 'https://mycrm360.in/favicon.ico',
         handler: async function (resp) {
@@ -133,7 +133,7 @@ function PayButton({ plan, annual }) {
               return
             }
             toast({ type: 'success', message: `${plan.name} ${billing} subscription activated! You will receive a confirmation on WhatsApp shortly.`, paymentId: resp.razorpay_payment_id })
-            const msg = encodeURIComponent(`✅ Payment Successful!\n\nPlan: myCRM360 ${plan.name} (${billing})\nAmount: ₹${amount.toLocaleString('en-IN')} (incl. GST)\nPayment ID: ${resp.razorpay_payment_id}\n\nPlease activate my account.`)
+            const msg = encodeURIComponent(`✅ Payment Successful!\n\nPlan: MYCRM360.in ${plan.name} (${billing})\nAmount: ₹${amount.toLocaleString('en-IN')} (incl. GST)\nPayment ID: ${resp.razorpay_payment_id}\n\nPlease activate my account.`)
             setTimeout(() => window.open(`https://wa.me/917218181914?text=${msg}`, '_blank'), 1200)
           } catch {
             setLoading(false)

@@ -1,6 +1,6 @@
-# mycrm360.in — marketing website
+# MYCRM360.in — marketing website
 
-React + Vite single-page site for **myCRM360**, hosted on Cloudflare Pages.
+React + Vite single-page site for **MYCRM360.in**, hosted on Cloudflare Pages.
 
 ## Run locally
 

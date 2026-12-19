@@ -106,7 +106,7 @@ export function Day() {
     <section className="band" id="product">
       <div className="wrap reveal" ref={ref}>
         <div className="head">
-          <p className="eyebrow">A day with myCRM360</p>
+          <p className="eyebrow">A day with MYCRM360.in</p>
           <h2 className="h-lg">Your institute runs itself. You just watch the numbers.</h2>
         </div>
         <div className="day">

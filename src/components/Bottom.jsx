@@ -20,7 +20,7 @@ export function Outcomes() {
       <div className="wrap reveal out-grid" ref={ref}>
         <div>
           <p className="eyebrow">What changes</p>
-          <h2 className="h-lg" style={{ marginBottom: 32 }}>Before and after myCRM360.</h2>
+          <h2 className="h-lg" style={{ marginBottom: 32 }}>Before and after MYCRM360.in</h2>
           <div className="compare">
             {CMP.map(([k, b, a]) => (
               <div key={k} className="cmp"><b>{k}</b><div><span className="before">{b}</span><span className="after">{a}</span></div></div>
@@ -68,7 +68,7 @@ export function About() {
 
 const FAQS = [
   ['Is there a free trial?', 'Yes. Every new institute gets a 7-day free trial with no payment method required. Nothing is charged automatically when the trial ends.'],
-  ['Which biometric devices work with it?', 'We supply and set up Face ID and fingerprint devices that connect directly to myCRM360. Ask us before buying a device elsewhere so we can confirm it’s compatible.'],
+  ['Which biometric devices work with it?', 'We supply and set up Face ID and fingerprint devices that connect directly to MYCRM360.in. Ask us before buying a device elsewhere so we can confirm it’s compatible.'],
   ['How does the test paper generator work?', 'Choose the exam (JEE Main, NEET, MHT-CET or a board), class, subject, chapters, marks and difficulty. The paper is generated with an answer key, checked by a second AI pass, and ready to print. Each paper uses one prepaid AI credit.'],
   ['How do parents get the app?', 'We build an Android app with your institute’s name and logo and give you a download link to share with parents. Updates to your details in the CRM show up in the app automatically. Ask us about adding it to your plan.'],
   ['Can I manage more than one branch?', 'Yes. Multi-branch management is included in the Enterprise plan: all branches in one login, with branch-wise reports.'],
@@ -134,7 +134,7 @@ export function Footer() {
           ))}
         </div>
         <div className="foot-base">
-          <span>© {new Date().getFullYear()} myCRM360. Made in India.</span>
+          <span>© {new Date().getFullYear()} MYCRM360.in. Made in India.</span>
           <a href={LOGIN_LINK}>Institute log in →</a>
         </div>
       </div>
