@@ -114,7 +114,7 @@ export function Hero() {
       </section>
       <div className="trust">
         <div className="wrap trust-in">
-          {[['500+', 'Institutes'], ['10.5K+', 'Students managed'], ['₹30Cr+', 'Fees collected'], ['98%', 'Fee collection rate']].map(([n, l]) => (
+          {[['500+', 'Institutes'], ['11,000+', 'Students managed'], ['₹30Cr+', 'Fees collected'], ['98%', 'Fee collection rate']].map(([n, l]) => (
             <div key={l}><strong>{n}</strong><span>{l}</span></div>
           ))}
         </div>
