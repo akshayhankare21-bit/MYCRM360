@@ -108,7 +108,7 @@ const SMS_USES = [
   ['Welcome every new student', '~100'],
   ['Arrival and leaving messages', '~2,000'],
   ['Test result alerts', '~1,500'],
-  ['Schedule and holiday updates', '~1,400'],
+  ['Fee received messages', '~1,400'],
 ]
 
 const ADDONS = [
