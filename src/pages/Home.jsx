@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Nav, Hero } from './components/Top'
-import { Day, Tour } from './components/Product'
-import { TestPrep, ParentApp, Modules } from './components/Spotlights'
-import Pricing from './components/Pricing'
-import { Outcomes, About, Faq, Final, Footer, Toast } from './components/Bottom'
+import { Nav, Hero } from '../components/Top'
+import { Day, Tour } from '../components/Product'
+import { TestPrep, ParentApp, Modules } from '../components/Spotlights'
+import Pricing from '../components/Pricing'
+import { Outcomes, About, Faq, Final, Footer, Toast } from '../components/Bottom'
 
-export default function App() {
+export default function Home() {
   const [toast, setToast] = useState(null)
 
   // Load Razorpay checkout once.

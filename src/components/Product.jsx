@@ -17,7 +17,7 @@ const TABS = [
     mock: () => (
       <div className="mock">
         <div className="feed">
-          {[['08:02', 'Aarav Mehta', 'In', 'ok'], ['08:04', 'Prof. Joshi (staff)', 'In', 'info'], ['08:30', 'Rohan Kulkarni', 'Absent · alert sent', 'bad'], ['12:41', 'Aarav Mehta', 'Out', 'warn'], ['12:45', 'Sneha Patil', 'Out', 'warn']].map(([t, n, s, c]) => (
+          {[['08:02', 'Aarav Mehta', 'In', 'ok'], ['08:04', 'Prof. Joshi (staff)', 'In', 'info'], ['08:30', 'Rohan Kulkarni', 'Absent', 'bad'], ['12:41', 'Aarav Mehta', 'Out', 'warn'], ['12:45', 'Sneha Patil', 'Out', 'warn']].map(([t, n, s, c]) => (
             <div key={t + n}><time>{t}</time><span>{n}</span><span className={`tag ${c}`}>{s}</span></div>
           ))}
         </div>
@@ -33,7 +33,7 @@ const TABS = [
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 8 }}><b>December target</b><span>87%</span></div>
         <div className="meter" style={{ marginBottom: 18 }}><div style={{ width: '87%' }} /></div>
         <div className="feed">
-          {[['Instl. 2', 'Kavya Deshmukh', 'Paid', 'ok'], ['Instl. 3', 'Om Jadhav', 'Due in 3 days', 'warn'], ['Instl. 2', 'Riya Shah', 'Overdue · reminded', 'bad'], ['Instl. 1', 'Arjun Nair', 'Paid', 'ok']].map(([t, n, s, c]) => (
+          {[['Instl. 2', 'Kavya Deshmukh', 'Paid', 'ok'], ['Instl. 3', 'Om Jadhav', 'Due in 3 days', 'warn'], ['Instl. 2', 'Riya Shah', 'Overdue', 'bad'], ['Instl. 1', 'Arjun Nair', 'Paid', 'ok']].map(([t, n, s, c]) => (
             <div key={n}><time>{t}</time><span>{n}</span><span className={`tag ${c}`}>{s}</span></div>
           ))}
         </div>
@@ -100,6 +100,12 @@ const TABS = [
   },
 ]
 
+/** The picture from one tab of the tour, for use on that feature's own page. */
+export function TabMock({ id }) {
+  const Mock = TABS.find((t) => t.id === id).mock
+  return <Mock />
+}
+
 export function Day() {
   const ref = useReveal()
   return (
@@ -122,8 +128,6 @@ export function Day() {
 export function Tour() {
   const [tab, setTab] = useState('attendance')
   const ref = useReveal()
-  const t = TABS.find((x) => x.id === tab)
-  const Mock = t.mock
   return (
     <section className="band band-mist">
       <div className="wrap reveal" ref={ref}>
@@ -140,19 +144,21 @@ export function Tour() {
               </button>
             ))}
           </div>
-          <div className="tour-stage" role="tabpanel" aria-labelledby={`tab-${t.id}`}>
-            <div className="tour-stage-grid">
-              <div>
-                <h3>{t.title}</h3>
-                <ul className="ticks">
-                  {t.points.map((p) => <li key={p}><Icon name="check" size={18} stroke={2.4} />{p}</li>)}
-                </ul>
+          {/* Every panel is in the page, so search engines can read them all. */}
+          {TABS.map((t) => (
+            <div key={t.id} className="tour-stage" role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={tab !== t.id}>
+              <div className="tour-stage-grid">
+                <div>
+                  <h3>{t.title}</h3>
+                  <ul className="ticks">
+                    {t.points.map((p) => <li key={p}><Icon name="check" size={18} stroke={2.4} />{p}</li>)}
+                  </ul>
+                </div>
+                <t.mock />
               </div>
-              <Mock />
             </div>
-          </div>
+          ))}
         </div>
-        
       </div>
     </section>
   )

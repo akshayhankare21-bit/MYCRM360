@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { DEMO_LINK, TRIAL_LINK, LOGIN_LINK, waLink } from '../theme'
+import { FEATURES } from '../content/features'
+import LeadForm from './LeadForm'
 import Icon from './Icon'
 import { Logo } from './Top'
 import { useReveal } from '../reveal'
@@ -32,7 +34,7 @@ export function Outcomes() {
           <ul>
             {['Control instead of chaos', 'Clarity instead of guesswork', 'Growth instead of lost revenue'].map((x) => <li key={x}><Icon name="check" size={18} stroke={2.4} />{x}</li>)}
           </ul>
-          <a href={DEMO_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-pink">Book a free demo</a>
+          <a href={DEMO_LINK} className="btn btn-pink">Book a free demo</a>
         </div>
       </div>
     </section>
@@ -49,7 +51,7 @@ export function About() {
           <h2 className="h-lg">Built by someone who actually runs a coaching institute.</h2>
           <p className="lead" style={{ marginTop: 18 }}>This isn’t generic software built by outsiders. Every feature exists because someone in the classroom felt the pain of not having it — from admissions to fee collection to staff management.</p>
           <div className="hero-ctas" style={{ marginTop: 32 }}>
-            <a href={DEMO_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Book a free demo</a>
+            <a href={DEMO_LINK} className="btn btn-ink">Book a free demo</a>
             <a href={TRIAL_LINK} className="btn btn-ghost">Start free trial</a>
           </div>
         </div>
@@ -95,15 +97,16 @@ export function Faq() {
   )
 }
 
-export function Final() {
+export function Final({ interest = 'demo', title = 'Stop managing with memory and WhatsApp.', lead = 'Join 500+ institutes that already made the switch.' }) {
   return (
     <section className="final">
       <div className="wrap">
-        <h2 className="h-xl">Stop managing with memory and WhatsApp.</h2>
-        <p className="lead">Join 500+ institutes that already made the switch.</p>
-        <div className="hero-ctas">
-          <a href={DEMO_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-pink">Book a free demo <Icon name="arrow" size={18} /></a>
-          <a href={TRIAL_LINK} className="btn btn-line">Start free trial</a>
+        <div className="final-grid">
+          <div>
+            <h2 className="h-xl">{title}</h2>
+            <p className="lead">{lead}</p>
+          </div>
+          <LeadForm interest={interest} id="final" />
         </div>
       </div>
     </section>
@@ -111,7 +114,8 @@ export function Final() {
 }
 
 const COLS = [
-  ['Product', [['Features', '#product'], ['Test prep', '#test-prep'], ['Parent app', '#parent-app'], ['Pricing', '#pricing'], ['FAQ', '#faq']]],
+  ['Product', [['Features', '/#product'], ['Pricing', '/#pricing'], ['FAQ', '/#faq'], ['Start free trial', TRIAL_LINK]]],
+  ['Explore', FEATURES.map((f) => [f.navLabel, f.path])],
   ['Support', [['Book a demo', DEMO_LINK], ['WhatsApp support', 'https://wa.me/917218181914'], ['Onboarding help', waLink('I need onboarding help')], ['support@mycrm360.in', 'mailto:support@mycrm360.in']]],
   ['Legal', [['Privacy policy', '/privacy-policy.html'], ['Terms & conditions', '/terms-and-conditions.html'], ['Refund policy', '/refund-cancellation-policy.html']]],
 ]

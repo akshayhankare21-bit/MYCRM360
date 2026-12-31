@@ -3,16 +3,16 @@ import { DEMO_LINK, TRIAL_LINK, LOGIN_LINK } from '../theme'
 import Icon from './Icon'
 
 const LINKS = [
-  ['Product', '#product'],
-  ['Test Prep', '#test-prep'],
-  ['Parent App', '#parent-app'],
-  ['Pricing', '#pricing'],
-  ['FAQ', '#faq'],
+  ['Product', '/#product'],
+  ['Test Prep', '/#test-prep'],
+  ['Parent App', '/#parent-app'],
+  ['Pricing', '/#pricing'],
+  ['FAQ', '/#faq'],
 ]
 
 export function Logo() {
   return (
-    <a href="#" className="logo" aria-label="MYCRM360.in home">
+    <a href="/" className="logo" aria-label="MYCRM360.in home">
       <span className="logo-mark">M</span>
       <span>MYCRM360<span>.in</span></span>
     </a>
@@ -37,7 +37,7 @@ export function Nav() {
         </nav>
         <div className="nav-cta">
           <a href={LOGIN_LINK} className="nav-login">Log in</a>
-          <a href={DEMO_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-pink btn-sm">Book a demo</a>
+          <a href={DEMO_LINK} className="btn btn-pink btn-sm">Book a demo</a>
           <button className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             <Icon name={open ? 'x' : 'menu'} size={22} />
           </button>
@@ -47,7 +47,7 @@ export function Nav() {
         <div className="mobile-menu">
           {LINKS.map(([l, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{l}</a>)}
           <a href={LOGIN_LINK}>Institute log in</a>
-          <a href={DEMO_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-pink">Book a free demo</a>
+          <a href={DEMO_LINK} className="btn btn-pink">Book a free demo</a>
         </div>
       )}
     </header>
@@ -71,7 +71,7 @@ export function Hero() {
             <h1 className="h-xl">Run your institute like a <b>business</b>, not a mess.</h1>
             <p className="lead">Biometric attendance, fees, JEE/NEET/MHT-CET test papers and your own parent app — in one system built by people who run a coaching institute.</p>
             <div className="hero-ctas">
-              <a href={DEMO_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-pink">Book a free demo <Icon name="arrow" size={18} /></a>
+              <a href={DEMO_LINK} className="btn btn-pink">Book a free demo <Icon name="arrow" size={18} /></a>
               <a href={TRIAL_LINK} className="btn btn-line">Start free trial</a>
             </div>
             <p className="hero-note">7-day free trial · No card needed · Onboarding included</p>
