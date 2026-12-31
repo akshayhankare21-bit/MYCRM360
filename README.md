@@ -30,7 +30,7 @@ npx wrangler pages deploy dist --project-name <your-pages-project> --branch main
 index.html                 page template; the build fills in <!--head--> and <!--app-->
 scripts/prerender.mjs      writes each page's HTML and sitemap.xml after the Vite builds
 src/routes.jsx             every page: address, title, description
-src/content/features.js    text of the four feature pages
+src/content/features.js    text of the feature pages
 src/leads.js               the demo/trial form: what it asks for, where it is sent
 src/theme.js               shared links (form, WhatsApp, login)
 src/pages/                 Home, Feature (one layout for all feature pages), Start (/start/, the form page)

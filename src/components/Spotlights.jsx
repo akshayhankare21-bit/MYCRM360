@@ -95,6 +95,58 @@ export function TestPrep() {
   )
 }
 
+const OT_POINTS = [
+  ['doc', 'Real exam patterns', 'JEE Main, NEET and MHT-CET sections, marks and timing, or your own class test.'],
+  ['layers', 'Questions ready to use', 'Fill a test from the question bank or copy questions from your earlier tests.'],
+  ['shield', 'Watched while they write', 'The front camera and app checks flag anything unusual. Your staff decide.'],
+  ['chart', 'A report for each student', 'Weak chapters, time on each question, class percentile and solutions.'],
+]
+
+/** The test screen of the app (parent-app/src/screens/OnlineTest.tsx in the CRM repo). */
+export function ExamMock() {
+  return (
+    <div className="phone" role="img" aria-label="Online test in the app: time left, subjects, a physics question with four options, and buttons to review later or see all questions">
+      <div className="phone-scr">
+        <div className="exam-top">
+          <div><b>1:42:08</b><span>Submit</span></div>
+          <p><i className="on">Physics</i><i>Chemistry</i><i>Mathematics</i></p>
+        </div>
+        <div className="phone-body exam-q">
+          <div className="exam-no"><b>Question 12</b><small>+4 marks, −1 if wrong</small></div>
+          <p>A car starts from rest and accelerates at 2 m/s². How far does it travel in 5 s?</p>
+          {[['A', '10 m'], ['B', '20 m'], ['C', '25 m'], ['D', '50 m']].map(([l, t]) => (
+            <div key={l} className={`ph-card exam-opt ${l === 'C' ? 'on' : ''}`}><i>{l}</i>{t}</div>
+          ))}
+          <div className="exam-tools"><span>Review later</span><span>Clear</span><span>All questions</span></div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function OnlineTests() {
+  const ref = useReveal()
+  return (
+    <section className="band band-mist" id="online-tests">
+      <div className="wrap reveal pa-grid ot-grid" ref={ref}>
+        <div>
+          <p className="eyebrow">New · Online tests</p>
+          <h2 className="h-lg">Mock tests on the phone, marked for you.</h2>
+          <p className="lead" style={{ marginTop: 18 }}>Students write the test inside your institute’s own app. Your teachers get the results without checking a single paper.</p>
+          <div className="pa-list">
+            {OT_POINTS.map(([i, h, p]) => <div key={h}><h4><Icon name={i} />{h}</h4><p>{p}</p></div>)}
+          </div>
+          <div className="spot-ctas">
+            <a href={startLink('online-tests')} className="btn btn-pink">See online tests live</a>
+            <a href="/online-test-platform-for-coaching-classes/" className="btn btn-ghost">How it works</a>
+          </div>
+        </div>
+        <div className="pa-phone"><ExamMock /></div>
+      </div>
+    </section>
+  )
+}
+
 const PA = [
   ['calendar', 'Daily attendance', 'Present/absent calendar with in and out times.'],
   ['chart', 'Test marks', 'Every score as soon as it’s entered.'],
@@ -155,7 +207,10 @@ export function ParentApp() {
               {['Your name and logo on the Android home screen', 'Your colours, tagline and contact details inside', 'Edit details in the CRM — installed apps update', 'No password: parents sign in with their mobile number'].map((p) => <li key={p}><Icon name="check" size={18} stroke={2.4} />{p}</li>)}
             </ul>
           </div>
-          <a href={startLink('parent-app')} className="btn btn-ink">Get your branded parent app</a>
+          <div className="spot-ctas">
+            <a href={startLink('parent-app')} className="btn btn-pink">Get your branded parent app</a>
+            <a href="/parent-app-for-coaching-classes/" className="btn btn-ghost">See everything in the app</a>
+          </div>
         </div>
       </div>
     </section>

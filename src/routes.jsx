@@ -10,7 +10,7 @@ export const ROUTES = [
   {
     path: '/',
     title: 'MYCRM360.in — CRM for Coaching Institutes | Attendance, Fees, JEE/NEET Test Papers & Parent App',
-    description: 'Complete management system for coaching institutes: biometric attendance, fee management, SMS & WhatsApp alerts, AI test papers for JEE, NEET & MHT-CET, a branded parent app and multi-branch support.',
+    description: 'Complete management system for coaching institutes: biometric attendance, fee management, SMS & WhatsApp alerts, AI test papers and online tests for JEE, NEET & MHT-CET, a branded parent app and multi-branch support.',
     element: <Home />,
   },
   {

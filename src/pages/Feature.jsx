@@ -1,6 +1,6 @@
 import { Nav } from '../components/Top'
 import { TabMock } from '../components/Product'
-import { PaperDemo, PhoneMock } from '../components/Spotlights'
+import { ExamMock, PaperDemo, PhoneMock } from '../components/Spotlights'
 import { Final, Footer } from '../components/Bottom'
 import Icon from '../components/Icon'
 import { FEATURES } from '../content/features'
@@ -9,6 +9,7 @@ import { startLink } from '../theme'
 
 function Picture({ name }) {
   if (name === 'paper') return <PaperDemo />
+  if (name === 'exam') return <ExamMock />
   if (name === 'phone') return <PhoneMock />
   return <div className="feature-mock"><TabMock id={name} /><p className="sample">Sample data</p></div>
 }

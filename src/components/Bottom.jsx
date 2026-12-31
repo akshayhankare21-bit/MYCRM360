@@ -72,6 +72,7 @@ const FAQS = [
   ['Is there a free trial?', 'Yes. Every new institute gets a 7-day free trial with no payment method required. Nothing is charged automatically when the trial ends.'],
   ['Which biometric devices work with it?', 'We supply and set up Face ID and fingerprint devices that connect directly to MYCRM360.in. Ask us before buying a device elsewhere so we can confirm it’s compatible.'],
   ['How does the test paper generator work?', 'Choose the exam (JEE Main, NEET, MHT-CET or a board), class, subject, chapters, marks and difficulty. The paper is generated with an answer key, checked by a second AI pass, and ready to print. Each paper uses one prepaid AI credit.'],
+  ['Can students write tests online?', 'Yes. Students write JEE, NEET, MHT-CET or class tests inside your institute’s app, with the same login as their parents. Marking is automatic, and each student gets a report.'],
   ['How do parents get the app?', 'We build an Android app with your institute’s name and logo and give you a download link to share with parents. Updates to your details in the CRM show up in the app automatically. Ask us about adding it to your plan.'],
   ['Can I manage more than one branch?', 'Yes. Multi-branch management is included in the Enterprise plan: all branches in one login, with branch-wise reports.'],
   ['Is our data safe?', 'Data is encrypted in transit, access is role-based, every change is logged, and backups run regularly. Card and UPI details are handled by Razorpay and never stored by us.'],

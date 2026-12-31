@@ -1,4 +1,4 @@
-// Text of the four feature pages. Only describe what the CRM does today: check the CRM code before adding a claim.
+// Text of the feature pages. Only describe what the CRM does today: check the CRM code before adding a claim.
 export const FEATURES = [
   {
     path: '/coaching-fee-management-software/',
@@ -112,15 +112,53 @@ export const FEATURES = [
     ],
   },
   {
+    path: '/online-test-platform-for-coaching-classes/',
+    navLabel: 'Online tests',
+    interest: 'online-tests',
+    picture: 'exam',
+    title: 'Online Test Platform for JEE, NEET & MHT-CET Coaching | MYCRM360.in',
+    description: 'Online tests for coaching classes in JEE Main, NEET and MHT-CET pattern, inside your own app. Camera checks, automatic marking and a report for every student.',
+    eyebrow: 'Online tests',
+    h1: 'Online test platform for coaching classes',
+    lead: 'Students write JEE, NEET and MHT-CET mock tests on their phone, inside your institute’s own app. Marking is automatic, and every student gets a report.',
+    steps: {
+      heading: 'From question bank to results',
+      items: [
+        ['Choose the pattern', 'JEE Main, NEET, MHT-CET PCM or PCB, or your own class test. Marks, minus marks and minutes are filled in, and you can change them.'],
+        ['Add the questions', 'Fill the test from the question bank, copy questions from your earlier tests, or use the ones you have made.'],
+        ['Check and publish', 'Your teacher confirms the answers and sets the date and time. Families with the app get an alert.'],
+        ['Results go out', 'Papers are marked automatically. Results are released after the last student finishes, or when you choose.'],
+      ],
+    },
+    details: {
+      heading: 'A fair test, and a report worth reading',
+      items: [
+        ['shield', 'Watched by the front camera', 'The app flags when no face, a second face or a student looking away is seen. Your staff look at the photo and decide.'],
+        ['phone', 'Leaving the app is recorded', 'You set how many times a student may leave. After that, the test submits by itself.'],
+        ['shuffle', 'A different order for each student', 'Questions and options can be shuffled, so neighbours don’t see the same paper.'],
+        ['zap', 'Works through weak internet', 'If the connection drops, answers stay on the phone and are sent when it is back.'],
+        ['chart', 'A report for every student', 'Weak chapters, time taken on each question, class percentile and solutions.'],
+        ['users', 'A report for your teachers', 'See which chapters and questions the whole class found hard, and which answers may need a second look.'],
+      ],
+    },
+    faqs: [
+      ['Do students need a separate app or password?', 'No. Tests are inside your institute’s parent app, and students log in with the same mobile number as their parents.'],
+      ['Can it stop all cheating?', 'No online test can. The app catches a student who leaves the test, or a second person in view, but it cannot see another phone kept outside the camera’s view. For important exams, hold the test in your classroom.'],
+      ['Is video of the student recorded?', 'No. The face check runs on the phone and only small photos are sent. Only your admins can see them, and they are deleted after 30 days. You can also run a test without the camera.'],
+      ['Is the percentile a national one?', 'No. It compares the student with the others who wrote the same test at your institute.'],
+      ['Is it included in the plan?', 'Online tests work inside the parent app, which is an add-on to your plan. Ask us for a quote.'],
+    ],
+  },
+  {
     path: '/parent-app-for-coaching-classes/',
     navLabel: 'Parent app',
     interest: 'parent-app',
     picture: 'phone',
     title: 'Parent App for Coaching Classes with Your Own Name | MYCRM360.in',
-    description: 'An Android parent app with your coaching institute’s name and logo. Attendance, test marks, fees, teacher remarks and queries in one place.',
+    description: 'An Android parent app with your coaching institute’s name and logo. Attendance, test marks, online tests, fees, teacher remarks and queries in one place.',
     eyebrow: 'Parent app',
     h1: 'A parent app with your coaching institute’s name',
-    lead: 'Parents open your app, not ours. They see attendance, marks and fees for themselves, so your office gets fewer calls.',
+    lead: 'Parents open your app, not ours. They see attendance, marks and fees for themselves, and students write online tests in it.',
     steps: {
       heading: 'How you get your app',
       items: [
@@ -131,7 +169,7 @@ export const FEATURES = [
       ],
     },
     details: {
-      heading: 'What parents can see',
+      heading: 'What families can do in the app',
       items: [
         ['calendar', 'Attendance', 'A month’s calendar of present and absent days, with in and out times.'],
         ['chart', 'Test marks', 'Every test score, and how the student is doing over time.'],
@@ -139,6 +177,9 @@ export const FEATURES = [
         ['star', 'Teacher remarks', 'Behaviour ratings and notes from teachers, not only marks.'],
         ['chat', 'Queries', 'Parents ask a question in the app and your staff reply from the CRM.'],
         ['bell', 'Alerts', 'New marks, replies, absences and holidays reach the phone as notifications.'],
+        ['doc', 'Online tests', 'Students write JEE, NEET, MHT-CET or class tests in the app and get a full report.'],
+        ['users', 'Percentile and toppers', 'Students see where they stand in the test, and how they compare with the topper.'],
+        ['home', 'Holiday notices', 'Parents see a coming holiday on the first screen, so they don’t have to ask.'],
       ],
     },
     faqs: [

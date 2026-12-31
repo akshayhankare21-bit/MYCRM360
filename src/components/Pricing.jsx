@@ -111,6 +111,11 @@ const SMS_USES = [
   ['Schedule and holiday updates', '~1,400'],
 ]
 
+const ADDONS = [
+  ['phone', 'Your own parent app', 'An Android app with your name and logo. Attendance, marks, fees, remarks and queries for every parent.', 'parent-app', '/parent-app-for-coaching-classes/'],
+  ['doc', 'Online tests', 'JEE, NEET, MHT-CET and class tests that students write inside your app, with automatic marking and reports.', 'online-tests', '/online-test-platform-for-coaching-classes/'],
+]
+
 export default function Pricing() {
   const [annual, setAnnual] = useState(false)
   const ref = useReveal()
@@ -158,9 +163,23 @@ export default function Pricing() {
           })}
         </div>
 
+        <div className="addons">
+          <h3 className="h-md">Add to any plan</h3>
+          {ADDONS.map(([icon, name, text, interest, page]) => (
+            <div key={name} className="addon">
+              <div className="ico"><Icon name={icon} size={22} /></div>
+              <div>
+                <h4>{name}</h4>
+                <p>{text}</p>
+                <p className="addon-links"><a href={startLink(interest)}>Ask for a quote</a><a href={page}>See how it works</a></p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         <div className="price-notes">
           <span>All prices exclude 18% GST.</span>
-          <span>AI test-paper credits, extra message packs, the branded parent app and biometric devices are available as add-ons — <a href="https://wa.me/917218181914?text=I%20want%20to%20know%20about%20add-ons" target="_blank" rel="noopener noreferrer">ask for a quote</a>.</span>
+          <span>AI test-paper credits, extra message packs and biometric devices are charged separately — <a href="https://wa.me/917218181914?text=I%20want%20to%20know%20about%20add-ons" target="_blank" rel="noopener noreferrer">ask for a quote</a>.</span>
         </div>
 
         <div className="offer">

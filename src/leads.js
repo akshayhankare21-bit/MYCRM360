@@ -13,6 +13,7 @@ export const INTERESTS = {
   'annual-enterprise': { title: 'Enterprise plan, billed annually', ask: 'the Enterprise plan, billed annually' },
   enterprise: { title: 'Talk to us about Enterprise', ask: 'the Enterprise plan' },
   'test-papers': { title: 'See a live test paper demo', ask: 'a demo of the test paper generator' },
+  'online-tests': { title: 'See online tests live', ask: 'a demo of online tests in the app' },
   'parent-app': { title: 'Get your branded parent app', ask: 'a demo of the parent app' },
 }
 

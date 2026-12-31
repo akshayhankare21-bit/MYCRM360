@@ -5,6 +5,7 @@ import Icon from './Icon'
 const LINKS = [
   ['Product', '/#product'],
   ['Test Prep', '/#test-prep'],
+  ['Online Tests', '/#online-tests'],
   ['Parent App', '/#parent-app'],
   ['Pricing', '/#pricing'],
   ['FAQ', '/#faq'],
@@ -69,7 +70,7 @@ export function Hero() {
           <div className="hero-copy">
             <p className="eyebrow">Coaching institute management software</p>
             <h1 className="h-xl">Run your institute like a <b>business</b>, not a mess.</h1>
-            <p className="lead">Biometric attendance, fees, JEE/NEET/MHT-CET test papers and your own parent app — in one system built by people who run a coaching institute.</p>
+            <p className="lead">Biometric attendance, fees, JEE/NEET/MHT-CET test papers, <a href="/#online-tests">online tests</a> and <a href="/#parent-app">your own parent app</a> — in one system built by people who run a coaching institute.</p>
             <div className="hero-ctas">
               <a href={DEMO_LINK} className="btn btn-pink">Book a free demo <Icon name="arrow" size={18} /></a>
               <a href={TRIAL_LINK} className="btn btn-line">Start free trial</a>
