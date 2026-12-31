@@ -1,107 +1,46 @@
 import { useCallback, useState } from 'react'
 import Icon from './Icon'
 import { useReveal } from '../reveal'
+import { startLink } from '../theme'
 
 const PLANS = [
   {
     id: 'starter', name: 'Starter', icon: '🌱', color: '#059669', colorSoft: 'rgba(5,150,105,0.10)', colorBorder: 'rgba(5,150,105,0.25)',
     monthlyBase: 799, annualBase: 649, popular: false, students: 'Up to 100 students', extra: '₹10/extra student',
     sms: '500 SMS/month', smsBadge: '+ 5,000 FREE intro SMS 🎁', biometric: '1 device', whatsapp: false, multiBranch: false,
-    features: ['Student & fee management', 'Biometric attendance (1 device)', '500 SMS/month', '5,000 intro SMS (one-time gift)', 'Parent SMS alerts', 'Fee due reminders', 'Test score notifications', 'Basic reports & dashboard'],
-    cta: 'Start Free Trial', ctaHref: 'mailto:support@mycrm360.in?subject=Starter%20Trial%20Request',
+    features: ['Student & fee management', 'Biometric attendance (1 device)', '500 SMS/month', '5,000 intro SMS (one-time gift)', 'Parent SMS alerts', 'Late and upcoming fees list', 'Test score notifications', 'Basic reports & dashboard'],
   },
   {
     id: 'growth', name: 'Growth', icon: '🚀', color: '#1a56db', colorSoft: 'rgba(26,86,219,0.12)', colorBorder: 'rgba(26,86,219,0.35)',
     monthlyBase: 2499, annualBase: 1999, popular: true, students: 'Up to 500 students', extra: '₹12/extra student',
     sms: '2,000 SMS/month', smsBadge: null, biometric: '2 devices', whatsapp: true, multiBranch: false,
     features: ['Everything in Starter', 'Up to 500 students', 'Biometric attendance (2 devices)', '2,000 SMS/month', 'WhatsApp notifications', 'Staff attendance & payroll', 'Batch & schedule management', 'Advanced analytics'],
-    cta: 'Book Free Demo', ctaHref: 'https://wa.me/917218181914?text=I%20want%20to%20know%20about%20Growth%20Plan',
   },
   {
     id: 'enterprise', name: 'Enterprise', icon: '🏆', color: '#7c3aed', colorSoft: 'rgba(124,58,237,0.10)', colorBorder: 'rgba(124,58,237,0.28)',
     monthlyBase: 6999, annualBase: 5599, popular: false, students: '2,000+ students', extra: '₹10/extra student',
     sms: 'Unlimited SMS', smsBadge: null, biometric: '4 devices', whatsapp: true, multiBranch: true,
     features: ['Everything in Growth', '2,000+ students', 'Biometric attendance (4 devices)', 'Unlimited SMS', 'Multi-branch management', 'WhatsApp + SMS automation', 'Custom reports & exports', 'Priority onboarding & support'],
-    cta: 'Contact Sales', ctaHref: 'https://wa.me/917218181914?text=I%20want%20to%20know%20about%20Enterprise%20Plan',
   },
 ]
 
-// ── Payment config — unchanged from the live site ──────────────────────────
+// Only monthly payments are taken online. Annual buyers go to the form until the annual amounts are confirmed. See README.
 const PAY_API = 'https://pay.mycrm360.in'
-const RZP_PLAN_IDS = { starter: 'plan_T7IFmS1T8u2T34', growth: 'plan_T7IGk4NLpB5qOX', enterprise: 'plan_T7IHXuM8trE9ME' }
-// NOTE: auto-renew amounts below come from the Razorpay plans and do not match the displayed prices. See README.
-const AUTORENEW_DISPLAY = { starter: 799, growth: 1399, enterprise: 3999 }
 
 const toast = (t) => window.__rzpToast && window.__rzpToast(t)
 
-function PayButton({ plan, annual }) {
+function PayButton({ plan }) {
   const [loading, setLoading] = useState(false)
-  const [autoRenew, setAutoRenew] = useState(false)
 
   const pay = useCallback(async () => {
     if (!window.Razorpay) {
       alert('Payment gateway is loading. Please try again in a moment.')
       return
     }
-    const base = annual ? plan.annualBase : plan.monthlyBase
-    const amount = Math.round(base * 1.18)
-    const billing = annual ? 'Annual' : 'Monthly'
-    const useSubscription = annual && autoRenew
+    const amount = Math.round(plan.monthlyBase * 1.18)
+    const billing = 'Monthly'
     setLoading(true)
     try {
-      if (useSubscription) {
-        const planId = RZP_PLAN_IDS[plan.id]
-        if (!planId) throw new Error("Auto-renew isn't set up for this plan yet.")
-        const res = await fetch(`${PAY_API}/api/payments/create-subscription`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ planId, instituteId: `web_${plan.id}_autorenew` }),
-        })
-        const data = await res.json()
-        if (!res.ok) throw new Error(data.error || 'Could not start subscription')
-        const options = {
-          key: data.keyId,
-          subscription_id: data.subscriptionId,
-          name: 'MYCRM360.in',
-          description: `${plan.name} Plan — Auto-renewing Subscription`,
-          image: 'https://mycrm360.in/favicon.ico',
-          handler: async function (resp) {
-            try {
-              const verify = await (await fetch(`${PAY_API}/api/payments/verify-subscription`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  razorpay_subscription_id: resp.razorpay_subscription_id,
-                  razorpay_payment_id: resp.razorpay_payment_id,
-                  razorpay_signature: resp.razorpay_signature,
-                  instituteId: `web_${plan.id}_autorenew`,
-                }),
-              })).json()
-              setLoading(false)
-              if (!verify.verified) {
-                toast({ type: 'error', message: "We couldn't verify this subscription. Please contact support@mycrm360.in with your payment ID before assuming it went through." })
-                return
-              }
-              toast({ type: 'success', message: `${plan.name} auto-renewing subscription activated! You will receive a confirmation on WhatsApp shortly.`, paymentId: resp.razorpay_payment_id })
-              const msg = encodeURIComponent(`✅ Subscription Activated!\n\nPlan: MYCRM360.in ${plan.name} (Auto-renew)\nSubscription ID: ${resp.razorpay_subscription_id}\nPayment ID: ${resp.razorpay_payment_id}\n\nPlease activate my account.`)
-              setTimeout(() => window.open(`https://wa.me/917218181914?text=${msg}`, '_blank'), 1200)
-            } catch {
-              setLoading(false)
-              toast({ type: 'error', message: 'Subscription verification failed. Please contact support@mycrm360.in with your payment ID.' })
-            }
-          },
-          modal: { ondismiss: () => setLoading(false) },
-          prefill: { name: '', email: '', contact: '' },
-          notes: { plan: plan.name, billing: 'auto-renew' },
-          theme: { color: plan.color },
-        }
-        const rzp = new window.Razorpay(options)
-        rzp.on('payment.failed', function (r) {
-          setLoading(false)
-          toast({ type: 'error', message: r.error.description || 'Payment was not completed. No amount has been deducted.' })
-        })
-        rzp.open()
-        return
-      }
-
       const res = await fetch(`${PAY_API}/api/payments/create-order`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount, planName: `${plan.name} (${billing})`, instituteId: `web_${plan.id}_${billing}` }),
@@ -156,38 +95,25 @@ function PayButton({ plan, annual }) {
       setLoading(false)
       toast({ type: 'error', message: err.message || 'Could not start payment. Please try again.' })
     }
-  }, [plan, annual, autoRenew])
-
-  const popular = plan.popular
-  const canAutoRenew = annual && !!RZP_PLAN_IDS[plan.id]
-  const showAutoRenew = annual && autoRenew
+  }, [plan])
 
   return (
-    <div>
-      {canAutoRenew && (
-        <label className="autorenew">
-          <input type="checkbox" checked={autoRenew} onChange={(e) => setAutoRenew(e.target.checked)} />
-          Auto-renew (bills automatically, cancel anytime)
-        </label>
-      )}
-      <button className={`btn btn-block ${popular ? 'btn-pink' : 'btn-ink'}`} onClick={pay} disabled={loading}>
-        {loading ? (
-          <><span className="spinner" /> Processing…</>
-        ) : showAutoRenew ? (
-          <>Auto-renew ₹{(AUTORENEW_DISPLAY[plan.id] || 0).toLocaleString('en-IN')}/mo incl. GST</>
-        ) : (
-          <>Pay ₹{Math.round((annual ? plan.annualBase : plan.monthlyBase) * 1.18).toLocaleString('en-IN')}/mo incl. GST</>
-        )}
-      </button>
-    </div>
+    <button className={`btn btn-block ${plan.popular ? 'btn-pink' : 'btn-ink'}`} onClick={pay} disabled={loading}>
+      {loading ? <><span className="spinner" /> Processing…</> : <>Pay ₹{Math.round(plan.monthlyBase * 1.18).toLocaleString('en-IN')}/mo incl. GST</>}
+    </button>
   )
 }
 
 const SMS_USES = [
   ['Welcome every new student', '~100'],
-  ['Fee due reminders', '~2,000'],
+  ['Arrival and leaving messages', '~2,000'],
   ['Test result alerts', '~1,500'],
-  ['Schedule and holiday updates', '~1,400'],
+  ['Fee received messages', '~1,400'],
+]
+
+const ADDONS = [
+  ['phone', 'Your own parent app', 'An Android app with your name and logo. Attendance, marks, fees, remarks and queries for every parent.', 'parent-app', '/parent-app-for-coaching-classes/'],
+  ['doc', 'Online tests', 'JEE, NEET, MHT-CET and class tests that students write inside your app, with automatic marking and reports.', 'online-tests', '/online-test-platform-for-coaching-classes/'],
 ]
 
 export default function Pricing() {
@@ -225,19 +151,35 @@ export default function Pricing() {
                   <span className={`chip ${p.whatsapp ? 'yes' : ''}`}>{p.whatsapp ? 'WhatsApp' : 'No WhatsApp'}</span>
                   <span className={`chip ${p.multiBranch ? 'yes' : ''}`}>{p.multiBranch ? 'Multi-branch' : 'Single branch'}</span>
                 </div>
-                {p.id === 'starter' || p.id === 'growth' ? (
-                  <PayButton plan={p} annual={annual} />
+                {annual ? (
+                  <a href={startLink(`annual-${p.id}`)} className={`btn btn-block ${p.popular ? 'btn-pink' : 'btn-ink'}`}>Talk to us</a>
+                ) : p.id === 'enterprise' ? (
+                  <a href={startLink('enterprise')} className="btn btn-ghost btn-block">Contact sales</a>
                 ) : (
-                  <a href={p.ctaHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-block">{p.cta}</a>
+                  <PayButton plan={p} />
                 )}
               </div>
             )
           })}
         </div>
 
+        <div className="addons">
+          <h3 className="h-md">Add to any plan</h3>
+          {ADDONS.map(([icon, name, text, interest, page]) => (
+            <div key={name} className="addon">
+              <div className="ico"><Icon name={icon} size={22} /></div>
+              <div>
+                <h4>{name}</h4>
+                <p>{text}</p>
+                <p className="addon-links"><a href={startLink(interest)}>Ask for a quote</a><a href={page}>See how it works</a></p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         <div className="price-notes">
           <span>All prices exclude 18% GST.</span>
-          <span>AI test-paper credits, extra message packs, the branded parent app and biometric devices are available as add-ons — <a href="https://wa.me/917218181914?text=I%20want%20to%20know%20about%20add-ons" target="_blank" rel="noopener noreferrer">ask for a quote</a>.</span>
+          <span>AI test-paper credits, extra message packs and biometric devices are charged separately — <a href="https://wa.me/917218181914?text=I%20want%20to%20know%20about%20add-ons" target="_blank" rel="noopener noreferrer">ask for a quote</a>.</span>
         </div>
 
         <div className="offer">
@@ -248,7 +190,7 @@ export default function Pricing() {
           <div className="offer-uses">
             {SMS_USES.map(([l, n]) => <div key={l}><span>{l}</span><b>{n}</b></div>)}
           </div>
-          <a href="mailto:support@mycrm360.in?subject=Starter%20Trial%20Request" className="btn btn-pink">Claim the offer</a>
+          <a href={startLink('offer')} className="btn btn-pink">Claim the offer</a>
         </div>
       </div>
     </section>
