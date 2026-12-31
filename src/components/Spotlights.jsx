@@ -218,9 +218,9 @@ export function ParentApp() {
 }
 
 const MODS = [
-  ['funnel', 'Admissions & enquiries', ['Enquiry source tracking', 'Follow-up reminders', 'Enquiry → admission in one click', 'Documents and Excel import']],
-  ['rupee', 'Fees & finance', ['Fee tables by class, board, branch', 'Instalments and due dates', 'Printed receipts', 'Expense tracking']],
-  ['users', 'Staff & payroll', ['Employee records and roles', 'Biometric staff attendance', 'Salary from attendance', 'Role-based access']],
+  ['funnel', 'Admissions & enquiries', ['Enquiry source tracking', 'Follow-up reminders', 'Enquiry → admission in one click', 'Documents and Excel import'], '/enquiry-admission-software-for-coaching-classes/'],
+  ['rupee', 'Fees & finance', ['Fee tables by class, board, branch', 'Instalments and due dates', 'Printed receipts', 'Expense tracking'], '/coaching-fee-management-software/'],
+  ['users', 'Staff & payroll', ['Employee records and roles', 'Biometric staff attendance', 'Salary from attendance', 'Owner and branch logins'], '/staff-attendance-salary-software-for-coaching-classes/'],
   ['layers', 'Academics', ['Batches by class, board, branch', 'Timetable and teacher mapping', 'Tests with question-level results', 'Holiday calendar']],
   ['star', 'Behaviour tracking', ['Custom questions per batch', '0–10 ratings: discipline, focus…', 'Teacher notes per student', 'Visible to parents']],
   ['map', 'Multi-branch & control', ['All branches in one login', 'Branch-wise reports', 'Audit log of every change', 'Data export']],
@@ -237,10 +237,10 @@ export function Modules() {
           <p className="lead">No extra software. No add-on fees for the basics.</p>
         </div>
         <div className="mods">
-          {MODS.map(([i, h, items]) => (
+          {MODS.map(([i, h, items, page]) => (
             <div key={h} className="mod">
               <div className="ico"><Icon name={i} size={22} /></div>
-              <h3>{h}</h3>
+              <h3>{page ? <a href={page}>{h}</a> : h}</h3>
               <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
           ))}

@@ -7,15 +7,26 @@ import { FEATURES } from '../content/features'
 import { INTERESTS } from '../leads'
 import { startLink } from '../theme'
 
-function Picture({ name }) {
+const ENGLISH = {
+  prices: 'See pricing',
+  otherLanguage: ['ही माहिती मराठीत वाचा', 'mr'],
+  sample: 'Sample data',
+  faq: 'Common questions',
+  more: 'Also in MYCRM360.in',
+  finalTitle: 'See it with your own classes.',
+  finalLead: 'Tell us about your institute and we will show you how it would work for you.',
+}
+
+function Picture({ name, sample }) {
   if (name === 'paper') return <PaperDemo />
   if (name === 'exam') return <ExamMock />
   if (name === 'phone') return <PhoneMock />
-  return <div className="feature-mock"><TabMock id={name} /><p className="sample">Sample data</p></div>
+  return <div className="feature-mock"><TabMock id={name} /><p className="sample">{sample}</p></div>
 }
 
 export default function Feature({ page }) {
   const others = FEATURES.filter((f) => f !== page)
+  const text = page.text ?? ENGLISH
   return (
     <>
       <Nav />
@@ -27,11 +38,13 @@ export default function Feature({ page }) {
               <h1 className="h-lg">{page.h1}</h1>
               <p className="lead">{page.lead}</p>
               <div className="hero-ctas">
-                <a href={startLink(page.interest)} className="btn btn-pink">{INTERESTS[page.interest].title} <Icon name="arrow" size={18} /></a>
-                <a href="/#pricing" className="btn btn-line">See pricing</a>
+                {/* The form page is in English; other languages use the form at the end of their own page. */}
+                <a href={page.lang ? '#book' : startLink(page.interest)} className="btn btn-pink">{text.cta ?? INTERESTS[page.interest].title} <Icon name="arrow" size={18} /></a>
+                <a href="/#pricing" className="btn btn-line">{text.prices}</a>
               </div>
+              {page.translation && <a href={page.translation} lang={text.otherLanguage[1]} hrefLang={text.otherLanguage[1]} className="other-language">{text.otherLanguage[0]}</a>}
             </div>
-            <Picture name={page.picture} />
+            <Picture name={page.picture} sample={text.sample} />
           </div>
         </section>
 
@@ -48,26 +61,37 @@ export default function Feature({ page }) {
           <div className="wrap">
             <div className="head"><h2 className="h-lg">{page.details.heading}</h2></div>
             <div className="mods">
-              {page.details.items.map(([icon, h, p]) => (
-                <div key={h} className="mod"><div className="ico"><Icon name={icon} size={22} /></div><h3>{h}</h3><p>{p}</p></div>
+              {page.details.items.map(([icon, h, p, link]) => (
+                <div key={h} className="mod"><div className="ico"><Icon name={icon} size={22} /></div><h3>{link ? <a href={link}>{h}</a> : h}</h3><p>{p}</p></div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="band">
+        {page.guide && (
+          <section className="band">
+            <div className="wrap">
+              <div className="head"><h2 className="h-lg">{page.guide.heading}</h2><p className="lead">{page.guide.lead}</p></div>
+              <div className="mods guide">
+                {page.guide.items.map(([h, p]) => <div key={h} className="mod"><h3>{h}</h3><p>{p}</p></div>)}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className={page.guide ? 'band band-mist' : 'band'}>
           <div className="wrap">
-            <div className="head center"><h2 className="h-lg">Common questions</h2></div>
+            <div className="head center"><h2 className="h-lg">{text.faq}</h2></div>
             <div className="faq">
               {page.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
             </div>
-            <nav className="more" aria-label="More features">
-              <h2 className="h-md">Also in MYCRM360.in</h2>
+            <nav className="more" aria-label={text.more}>
+              <h2 className="h-md">{text.more}</h2>
               {others.map((f) => <a key={f.path} href={f.path}>{f.navLabel}<Icon name="arrow" size={16} /></a>)}
             </nav>
           </div>
         </section>
-        <Final interest={page.interest} title="See it with your own classes." lead="Tell us about your institute and we will show you how it would work for you." />
+        <Final interest={page.interest} title={text.finalTitle} lead={text.finalLead} formText={text.form} />
       </main>
       <Footer />
     </>

@@ -30,7 +30,9 @@ npx wrangler pages deploy dist --project-name <your-pages-project> --branch main
 index.html                 page template; the build fills in <!--head--> and <!--app-->
 scripts/prerender.mjs      writes each page's HTML and sitemap.xml after the Vite builds
 src/routes.jsx             every page: address, title, description
-src/content/features.js    text of the feature pages
+src/content/features.js    text of the English feature pages
+src/content/marathi.js     the Marathi page (/mr/…); same layout, own form text in formText.js
+src/content/plans.js       plan names and prices
 src/leads.js               the demo/trial form: what it asks for, where it is sent
 src/theme.js               shared links (form, WhatsApp, login)
 src/pages/                 Home, Feature (one layout for all feature pages), Start (/start/, the form page)
@@ -40,6 +42,11 @@ public/                    favicon, robots.txt, 404 page, legal pages (copied as
 
 **New page:** add it to `src/content/features.js` (or `src/routes.jsx`). The footer, the links between pages and the
 sitemap follow. Only describe what the CRM does today.
+
+**Page in another language:** give both pages each other's address in `translation`, and the new one a `lang`. The build then
+adds the language links search engines need, and stops if the two don't match.
+
+`public/og.png` is the picture shown when a link is shared (1200 × 630).
 
 ## Demo and trial form
 
@@ -57,8 +64,6 @@ Razorpay checkout in `src/components/Pricing.jsx` takes **monthly** payments for
 
 Annual and auto-renew buyers go to the form for now. Before offering those online again, confirm the amounts and the Razorpay
 plans behind them. The earlier code is in git history (commit b7549a9).
-
-The Razorpay checkout logo points to `https://mycrm360.in/favicon.ico`, which does not exist.
 
 ## History
 

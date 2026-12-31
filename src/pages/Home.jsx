@@ -8,14 +8,25 @@ import { Outcomes, About, Faq, Final, Footer, Toast } from '../components/Bottom
 export default function Home() {
   const [toast, setToast] = useState(null)
 
-  // Load Razorpay checkout once.
+  // Load Razorpay checkout once, when the visitor gets near the prices, so it doesn't slow the first screen.
   useEffect(() => {
-    if (document.getElementById('rzp-script')) return
-    const s = document.createElement('script')
-    s.id = 'rzp-script'
-    s.src = 'https://checkout.razorpay.com/v1/checkout.js'
-    s.async = true
-    document.body.appendChild(s)
+    const load = () => {
+      if (document.getElementById('rzp-script')) return
+      const s = document.createElement('script')
+      s.id = 'rzp-script'
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js'
+      s.async = true
+      document.body.appendChild(s)
+    }
+    const prices = document.getElementById('pricing')
+    if (!prices || !('IntersectionObserver' in window)) return load()
+    const near = new IntersectionObserver((seen) => {
+      if (!seen.some((e) => e.isIntersecting)) return
+      near.disconnect()
+      load()
+    }, { rootMargin: '1500px' })
+    near.observe(prices)
+    return () => near.disconnect()
   }, [])
 
   // Payment buttons report success/failure through this global.

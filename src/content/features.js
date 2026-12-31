@@ -1,5 +1,62 @@
 // Text of the feature pages. Only describe what the CRM does today: check the CRM code before adding a claim.
+import { PLANS, rupees } from './plans'
+
+const [starter, growth, enterprise] = PLANS
+
 export const FEATURES = [
+  {
+    path: '/coaching-class-management-software/',
+    translation: '/mr/coaching-classes-software/',
+    navLabel: 'Class management software',
+    interest: 'demo',
+    picture: 'reports',
+    title: 'Coaching Class Management Software | MYCRM360.in',
+    description: `Coaching class management software for attendance, fees, admissions, tests and staff. Plans from ${rupees(starter.monthlyBase)} a month + GST, with a 7-day free trial.`,
+    eyebrow: 'Coaching class management software',
+    h1: 'Coaching class management software for the whole office',
+    lead: 'Admissions, attendance, fees, tests and staff in one place, for a single classroom or several branches.',
+    steps: {
+      heading: 'How a class moves from registers to one system',
+      items: [
+        ['Bring in your students', 'Import them from an Excel or CSV file, or add them one by one with their photo.'],
+        ['Set fees and batches', 'Save your fees by class and board, and your batches, subjects and teachers.'],
+        ['Connect the attendance device', 'We set up the Face ID or fingerprint device. Parents get an SMS when a child arrives and leaves.'],
+        ['Run the day from one screen', 'Your office sees dues, follow-ups and attendance without opening a register.'],
+      ],
+    },
+    details: {
+      heading: 'What it covers',
+      items: [
+        ['funnel', 'Enquiries and admissions', 'Record each enquiry, follow up on the right day and turn it into an admission without typing it again.', '/enquiry-admission-software-for-coaching-classes/'],
+        ['rupee', 'Fees and instalments', 'Fee tables, instalment dates, receipts and a list of late payments.', '/coaching-fee-management-software/'],
+        ['finger', 'Biometric attendance', 'Face or fingerprint attendance for students and staff, with SMS to parents.', '/biometric-attendance-coaching-classes/'],
+        ['doc', 'Question papers', 'JEE, NEET, MHT-CET and board papers with an answer key.', '/jee-neet-mht-cet-test-paper-generator/'],
+        ['chart', 'Online tests', 'Mock tests on the phone, marked automatically, with a report for each student.', '/online-test-platform-for-coaching-classes/'],
+        ['users', 'Staff and salary', 'Staff records, biometric attendance and salary worked out from days present.', '/staff-attendance-salary-software-for-coaching-classes/'],
+        ['phone', 'Parent app', 'An Android app with your institute’s name, for attendance, marks and fees.', '/parent-app-for-coaching-classes/'],
+        ['calendar', 'Timetable and batches', 'Plan lectures by class and branch, and see how many hours each teacher has.'],
+        ['map', 'More than one branch', 'The owner sees every branch. Branch staff see only their own.'],
+      ],
+    },
+    guide: {
+      heading: 'How to choose software for your coaching class',
+      lead: 'Ask these questions to every company you talk to, including us.',
+      items: [
+        ['Can I see it with my own fees and batches?', 'A demo with sample data always looks good. Ask them to enter one of your real classes, with its instalments and discounts.'],
+        ['Will my attendance device work with it?', 'Many biometric machines work with only some software. Send the brand and model number before you buy either one.'],
+        ['What costs extra?', 'Ask about SMS, WhatsApp, devices, extra students, extra branches and set-up. Get the full yearly figure with GST.'],
+        ['Who can see and change what?', 'Fee records should show who changed them and when. Ask to see exactly what each kind of login can open.'],
+        ['Can I take my data out?', 'You should be able to download your student and fee records whenever you like, not only when you leave.'],
+        ['Who helps when something stops?', 'Call the support number once before you pay, during your busiest hours.'],
+      ],
+    },
+    faqs: [
+      ['How much does it cost?', `The Starter plan is ${rupees(starter.monthlyBase)} a month for up to 100 students, Growth is ${rupees(growth.monthlyBase)} for up to 500, and Enterprise is ${rupees(enterprise.monthlyBase)} for larger institutes. GST is extra. AI test paper credits, the parent app and biometric devices are charged separately.`],
+      ['Is it suitable for a small tuition class?', 'Yes. The Starter plan is made for up to 100 students and one attendance device. You can begin with fees and attendance and add the rest later.'],
+      ['Do I have to install anything?', 'No. It opens in a web browser. Only the attendance device has to be set up at your class.'],
+      ['Can I try it before paying?', 'Yes. There is a 7-day free trial, and no card is needed.'],
+    ],
+  },
   {
     path: '/coaching-fee-management-software/',
     navLabel: 'Fee management',
@@ -27,7 +84,7 @@ export const FEATURES = [
         ['phone', 'Fees in the parent app', 'Parents can see what is paid, what is pending and when the next instalment is due.'],
         ['map', 'Branch-wise records', 'Give branch staff access to their own students while the owner sees every branch.'],
         ['chart', 'Income and expenses together', 'Record rent, salaries and other expenses beside your fee collection.'],
-        ['shield', 'A log of every change', 'See who changed a record and when. Staff see only what their role allows.'],
+        ['shield', 'A log of every change', 'See who changed a record and when. Branch logins open only their own branch.'],
       ],
     },
     faqs: [
@@ -187,6 +244,80 @@ export const FEATURES = [
       ['Can one parent see two children?', 'Yes. If both children are admitted with the same mobile number, both show in the app.'],
       ['Is the app included in the plan?', 'It is an add-on to your plan. Ask us for a quote.'],
       ['Can we change our logo or contact details later?', 'Yes. Most details are changed in the CRM and update in the installed app.'],
+    ],
+  },
+  {
+    path: '/enquiry-admission-software-for-coaching-classes/',
+    navLabel: 'Enquiries and admissions',
+    interest: 'demo',
+    picture: 'admissions',
+    title: 'Enquiry & Admission Software for Coaching Classes | MYCRM360.in',
+    description: 'Record every enquiry, follow up on the right day and turn it into an admission without typing it again. Made for coaching classes in India.',
+    eyebrow: 'Enquiries and admissions',
+    h1: 'Enquiry and admission management for coaching classes',
+    lead: 'Every parent who calls or walks in is written down, called back on time and admitted without filling the same details twice.',
+    steps: {
+      heading: 'From first call to admission',
+      items: [
+        ['Write down the enquiry', 'Name, mobile number, class, board and how they heard of you: walk-in, phone, referral, social media or website.'],
+        ['Set the next call', 'Add a note after each talk and choose the next follow-up date.'],
+        ['See whom to call', 'Late follow-ups, today’s calls and the coming week show in one list.'],
+        ['Admit in one step', 'Open the admission form from the enquiry. The student’s details are already filled in.'],
+      ],
+    },
+    details: {
+      heading: 'What your front desk gets',
+      items: [
+        ['funnel', 'A status for every enquiry', 'New, contacted, counselling, demo attended, follow up later or lost. Filter the list to see where each one stands.'],
+        ['chat', 'The full history of talks', 'Each note is saved in order, so anyone at the desk can continue the conversation.'],
+        ['rupee', 'Fees agreed at admission', 'The standard fee fills in by itself. Add the discount and the instalment dates while the parent is with you.'],
+        ['doc', 'Admission confirmation', 'Print the confirmation with the fee and instalment dates. Parents also get an SMS.'],
+        ['layers', 'Excel import', 'Move your present students in from an Excel or CSV file, without sending them any message.'],
+        ['calendar', 'Promotion to the next year', 'Move students to the next class at the end of the year, with the new fee, instead of admitting them again.'],
+      ],
+    },
+    faqs: [
+      ['Do enquiries from my website come in automatically?', 'Not today. Your office enters them, and you can mark the source as Website.'],
+      ['Can I see which enquiries came from referrals?', 'Yes. The source is saved with each enquiry, along with the name of the person who referred them.'],
+      ['Can each branch see only its own enquiries?', 'Yes. Branch staff see their own branch, and the owner sees all of them.'],
+      ['Does it send messages to people who only enquired?', 'No. Your staff call or message them. The software reminds your staff when it is time.'],
+    ],
+  },
+  {
+    path: '/staff-attendance-salary-software-for-coaching-classes/',
+    navLabel: 'Staff attendance and salary',
+    interest: 'demo',
+    picture: 'staff',
+    title: 'Staff Attendance & Salary Software for Coaching | MYCRM360.in',
+    description: 'Teachers and office staff punch in on the same biometric device as students. See days present and a salary figure for each person every month.',
+    eyebrow: 'Staff attendance and salary',
+    h1: 'Staff attendance and salary for coaching classes',
+    lead: 'Teachers and office staff punch in on the same device as students. At the end of the month, days present and a salary figure are ready for each person.',
+    steps: {
+      heading: 'From punch to salary',
+      items: [
+        ['Add your staff', 'Save each person’s role, branch, joining date, monthly salary and bank details.'],
+        ['They punch in and out', 'The Face ID or fingerprint device records the time. Nobody signs a register.'],
+        ['Check the month', 'See days present for each person, with in and out times for any day.'],
+        ['Work out the salary', 'The software gives a figure from the monthly salary and days present. Download it for your accountant.'],
+      ],
+    },
+    details: {
+      heading: 'Less paperwork for the owner',
+      items: [
+        ['finger', 'One device for everyone', 'Students and staff use the same machine, so there is nothing extra to buy.'],
+        ['clock', 'In and out times', 'See when each person came and left on any day, instead of asking or checking a register.'],
+        ['calendar', 'Timetable and workload', 'Assign subjects and lectures to teachers, and see how many hours each one has in the week.'],
+        ['map', 'Staff by branch', 'See staff and salary for one branch, or for all of them together.'],
+        ['chart', 'Expenses in one place', 'Record salaries paid, rent and other costs for each branch.'],
+        ['doc', 'A file you can use', 'Download the month’s figures as a CSV file that opens in Excel.'],
+      ],
+    },
+    faqs: [
+      ['How is the salary worked out?', 'Monthly salary, divided by the days in the month, multiplied by the days present. Only days with both an in and an out punch count. Sundays, holidays and paid leave are not added by themselves, so your office adds those before paying.'],
+      ['Does it pay visiting teachers per lecture?', 'Not today. It works from a monthly salary. You can still use the attendance record to count the days a visiting teacher came.'],
+      ['Does it handle PF, ESI or payslips?', 'No. Give the monthly file to your accountant for those.'],
+      ['Can I add staff who do not use the software?', 'Yes. A staff record does not need a login. Teachers can punch in on the device without ever opening the software.'],
     ],
   },
 ]
