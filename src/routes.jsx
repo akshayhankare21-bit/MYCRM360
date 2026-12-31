@@ -1,5 +1,6 @@
 // Every page of the site. scripts/prerender.mjs writes each one out as its own HTML file.
 import { FEATURES } from './content/features'
+import { MARATHI } from './content/marathi'
 import Home from './pages/Home'
 import Feature from './pages/Feature'
 import Start from './pages/Start'
@@ -9,8 +10,8 @@ export const SITE = 'https://mycrm360.in'
 export const ROUTES = [
   {
     path: '/',
-    title: 'MYCRM360.in — CRM for Coaching Institutes | Attendance, Fees, JEE/NEET Test Papers & Parent App',
-    description: 'Complete management system for coaching institutes: biometric attendance, fee management, SMS & WhatsApp alerts, AI test papers and online tests for JEE, NEET & MHT-CET, a branded parent app and multi-branch support.',
+    title: 'CRM for Coaching Institutes in India | MYCRM360.in',
+    description: 'Biometric attendance, fees, admissions, JEE, NEET and MHT-CET test papers, online tests and your own parent app in one system. 7-day free trial.',
     element: <Home />,
   },
   {
@@ -19,7 +20,16 @@ export const ROUTES = [
     description: 'Ask for a free demo or a 7-day free trial of MYCRM360.in, the management software for coaching institutes. No card needed.',
     element: <Start />,
   },
-  ...FEATURES.map((page) => ({ path: page.path, title: page.title, description: page.description, element: <Feature page={page} /> })),
+  ...[...FEATURES, MARATHI].map((page) => ({
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    lang: page.lang,
+    translation: page.translation,
+    crumb: page.navLabel,
+    homeLabel: page.text?.home,
+    element: <Feature page={page} />,
+  })),
 ]
 
 /** "/start", "/start/" and "/start/index.html" are the same page. Unknown addresses get undefined. */

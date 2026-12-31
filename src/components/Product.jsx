@@ -72,11 +72,11 @@ const TABS = [
   {
     id: 'staff', icon: 'users', name: 'Staff & payroll', sub: 'Salaries from attendance',
     title: 'Salaries calculated, not guessed.',
-    points: ['Employee records and roles', 'Biometric staff attendance', 'Salary calculated from attendance', 'Role-based access — staff see only what they should'],
+    points: ['Employee records and roles', 'Biometric staff attendance', 'Salary calculated from attendance', 'Separate logins for the owner and each branch'],
     mock: () => (
       <div className="mock">
         <div className="feed">
-          {[['26/26', 'Prof. Joshi · Physics', '₹48,000', 'ok'], ['24/26', 'Ms. Kale · Chemistry', '₹41,500', 'ok'], ['22/26', 'Mr. Pawar · Admin', '₹16,900', 'warn'], ['25/26', 'Dr. Iyer · Biology', '₹45,200', 'ok']].map(([t, n, s, c]) => (
+          {[['26 days', 'Prof. Joshi · Physics', '₹48,000', 'ok'], ['24 days', 'Ms. Kale · Chemistry', '₹41,500', 'ok'], ['22 days', 'Mr. Pawar · Admin', '₹16,900', 'warn'], ['25 days', 'Dr. Iyer · Biology', '₹45,200', 'ok']].map(([t, n, s, c]) => (
             <div key={n}><time>{t}</time><span>{n}</span><span className={`tag ${c}`}>{s}</span></div>
           ))}
         </div>

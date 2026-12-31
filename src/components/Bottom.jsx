@@ -98,16 +98,16 @@ export function Faq() {
   )
 }
 
-export function Final({ interest = 'demo', title = 'Stop managing with memory and WhatsApp.', lead = 'Join 500+ institutes that already made the switch.' }) {
+export function Final({ interest = 'demo', title = 'Stop managing with memory and WhatsApp.', lead = 'Join 500+ institutes that already made the switch.', formText }) {
   return (
-    <section className="final">
+    <section className="final" id="book">
       <div className="wrap">
         <div className="final-grid">
           <div>
             <h2 className="h-xl">{title}</h2>
             <p className="lead">{lead}</p>
           </div>
-          <LeadForm interest={interest} id="final" />
+          <LeadForm interest={interest} id="final" text={formText} />
         </div>
       </div>
     </section>
@@ -116,7 +116,7 @@ export function Final({ interest = 'demo', title = 'Stop managing with memory an
 
 const COLS = [
   ['Product', [['Features', '/#product'], ['Pricing', '/#pricing'], ['FAQ', '/#faq'], ['Start free trial', TRIAL_LINK]]],
-  ['Explore', FEATURES.map((f) => [f.navLabel, f.path])],
+  ['Explore', [...FEATURES.map((f) => [f.navLabel, f.path]), ['मराठी', '/mr/coaching-classes-software/']]],
   ['Support', [['Book a demo', DEMO_LINK], ['WhatsApp support', 'https://wa.me/917218181914'], ['Onboarding help', waLink('I need onboarding help')], ['support@mycrm360.in', 'mailto:support@mycrm360.in']]],
   ['Legal', [['Privacy policy', '/privacy-policy.html'], ['Terms & conditions', '/terms-and-conditions.html'], ['Refund policy', '/refund-cancellation-policy.html']]],
 ]
@@ -134,7 +134,7 @@ export function Footer() {
           {COLS.map(([h, links]) => (
             <div key={h}>
               <h6>{h}</h6>
-              {links.map(([l, href]) => <a key={l} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{l}</a>)}
+              {links.map(([l, href]) => <a key={l} href={href} lang={l === 'मराठी' ? 'mr' : undefined} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{l}</a>)}
             </div>
           ))}
         </div>

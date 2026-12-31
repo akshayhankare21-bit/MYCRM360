@@ -1,6 +1,4 @@
 // The demo/trial form: what it can ask for, and where it is sent.
-import { waLink } from './theme'
-
 const API = import.meta.env.VITE_CRM_API || 'https://api.mycrm360.in'
 
 // Keys must match INTEREST_LABELS in the CRM (backend/src/utils/websiteLeads.ts).
@@ -51,10 +49,6 @@ function visit() {
     return {}
   }
 }
-
-export const leadWhatsApp = (form, interest) => waLink(
-  `Hello, I am ${form.name} from ${form.instituteName}, ${form.city} (${form.studentRange} students). I would like ${INTERESTS[interest].ask}. My number is ${form.mobile}.`,
-)
 
 /** Resolves to null when saved, or { field, message } when the CRM refused it. Throws when it can't be reached. */
 export async function sendLead(form, interest) {

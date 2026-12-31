@@ -1,27 +1,29 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { INTERESTS, STUDENT_RANGES, leadWhatsApp, sendLead } from '../leads'
+import { INTERESTS, sendLead } from '../leads'
 import { waLink } from '../theme'
+import { EN } from '../content/formText'
 
 const FIELDS = [
-  { name: 'name', label: 'Your name', autoComplete: 'name', missing: 'Enter your name' },
-  { name: 'mobile', label: 'Mobile number', type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '98765 43210', missing: 'Enter your mobile number' },
-  { name: 'instituteName', label: 'Institute name', autoComplete: 'organization', missing: 'Enter your institute name' },
-  { name: 'city', label: 'City', autoComplete: 'address-level2', missing: 'Enter your city' },
+  { name: 'name', autoComplete: 'name' },
+  { name: 'mobile', type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '98765 43210' },
+  { name: 'instituteName', autoComplete: 'organization' },
+  { name: 'city', autoComplete: 'address-level2' },
 ]
 const EMPTY = { name: '', mobile: '', instituteName: '', city: '', studentRange: '', companyUrl: '' }
 
 const never = () => () => {}
 
-function check(form) {
+function check(form, text) {
   const errors = {}
-  for (const f of FIELDS) if (form[f.name].trim().length < 2) errors[f.name] = f.missing
+  for (const f of FIELDS) if (form[f.name].trim().length < 2) errors[f.name] = text[f.name][1]
   // Loose on purpose: the CRM knows every way an Indian mobile is written and has the final say.
-  if (!errors.mobile && form.mobile.replace(/\D/g, '').length < 10) errors.mobile = 'Enter a valid 10-digit mobile number'
-  if (!form.studentRange) errors.studentRange = 'Choose the number of students'
+  if (!errors.mobile && form.mobile.replace(/\D/g, '').length < 10) errors.mobile = text.badMobile
+  if (!form.studentRange) errors.studentRange = text.studentRange[1]
   return errors
 }
 
-export default function LeadForm({ interest = 'demo', id = 'lead' }) {
+export default function LeadForm({ interest = 'demo', id = 'lead', text = EN }) {
+  const whatsApp = (form) => waLink(text.message(form, interest))
   const [form, setForm] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [state, setState] = useState('idle') // idle | sending | sent | failed
@@ -46,18 +48,20 @@ export default function LeadForm({ interest = 'demo', id = 'lead' }) {
   const submit = async (e) => {
     e.preventDefault()
     if (state === 'sending') return
-    const found = check(form)
+    const found = check(form, text)
     if (Object.keys(found).length) return show(found)
     setState('sending')
     try {
       const refused = await sendLead(form, interest)
       if (refused) {
         setState('idle')
-        return show({ [refused.field ?? 'name']: refused.message })
+        const field = refused.field ?? 'name'
+        // The CRM answers in English. Its usual objection is the mobile number.
+        return show({ [field]: text === EN ? refused.message : field === 'mobile' ? text.badMobile : text[field][1] })
       }
       setState('sent')
       // Browsers may block this because it isn't directly on the tap; the button in the message below does the same.
-      window.open(leadWhatsApp(form, interest), '_blank', 'noopener')
+      window.open(whatsApp(form), '_blank', 'noopener')
     } catch {
       setState('failed')
     }
@@ -66,10 +70,10 @@ export default function LeadForm({ interest = 'demo', id = 'lead' }) {
   if (state === 'sent') {
     return (
       <div className="lead-form lead-done" ref={doneRef} tabIndex={-1} role="status">
-        <h3>Thank you, {form.name.trim()}.</h3>
-        <p>We have your request for {INTERESTS[interest].ask} and will contact you on {form.mobile}.</p>
-        <p>Want a quicker reply? Send us the message on WhatsApp.</p>
-        <a href={leadWhatsApp(form, interest)} target="_blank" rel="noopener noreferrer" className="btn btn-pink btn-block">Continue on WhatsApp</a>
+        <h3>{text.thanks(form.name.trim())}</h3>
+        <p>{text.received(interest, form.mobile)}</p>
+        <p>{text.quicker}</p>
+        <a href={whatsApp(form)} target="_blank" rel="noopener noreferrer" className="btn btn-pink btn-block">{text.whatsapp}</a>
       </div>
     )
   }
@@ -86,13 +90,13 @@ export default function LeadForm({ interest = 'demo', id = 'lead' }) {
     <form className="lead-form" ref={formRef} onSubmit={submit} noValidate method="post" aria-label={INTERESTS[interest].title}>
       {FIELDS.map((f) => (
         <div key={f.name} style={{ display: 'contents' }}>
-          {field(f.name, f.label, (p) => <input {...p} type={f.type ?? 'text'} inputMode={f.inputMode} autoComplete={f.autoComplete} placeholder={f.placeholder} maxLength={120} />)}
+          {field(f.name, text[f.name][0], (p) => <input {...p} type={f.type ?? 'text'} inputMode={f.inputMode} autoComplete={f.autoComplete} placeholder={f.placeholder} maxLength={120} />)}
         </div>
       ))}
-      {field('studentRange', 'Number of students', (p) => (
+      {field('studentRange', text.studentRange[0], (p) => (
         <select {...p}>
-          <option value="">Choose</option>
-          {STUDENT_RANGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          <option value="">{text.choose}</option>
+          {Object.entries(text.ranges).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       ))}
       {/* Hidden from people; bots that fill in every box give themselves away. */}
@@ -100,14 +104,14 @@ export default function LeadForm({ interest = 'demo', id = 'lead' }) {
         <label>Company URL<input name="companyUrl" value={form.companyUrl} onChange={set} tabIndex={-1} autoComplete="off" /></label>
       </div>
       <button type="submit" className="btn btn-pink btn-block" disabled={!ready || state === 'sending'}>
-        {state === 'sending' ? <><span className="spinner" /> Sending…</> : INTERESTS[interest].button ?? 'Send my request'}
+        {state === 'sending' ? <><span className="spinner" /> {text.sending}</> : text.submit(interest)}
       </button>
       {state === 'failed' && (
         <p className="field-error lead-failed" role="alert">
-          We couldn’t send the form. <a href={leadWhatsApp(form, interest)} target="_blank" rel="noopener noreferrer">Send your details on WhatsApp</a> or try again.
+          {text.failed[0]}<a href={whatsApp(form)} target="_blank" rel="noopener noreferrer">{text.failed[1]}</a>{text.failed[2]}
         </p>
       )}
-      <p className="lead-note">No payment needed. We will call or WhatsApp you about your request. See our <a href="/privacy-policy.html">privacy policy</a>.</p>
+      <p className="lead-note">{text.note[0]}<a href="/privacy-policy.html">{text.note[1]}</a>{text.note[2]}</p>
       <noscript><p className="lead-note">This form needs JavaScript. Please <a href={waLink('I want to book a demo')}>message us on WhatsApp</a> instead.</p></noscript>
     </form>
   )

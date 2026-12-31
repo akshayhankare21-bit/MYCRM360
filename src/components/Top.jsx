@@ -68,7 +68,7 @@ export function Hero() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Coaching institute management software</p>
+            <p className="eyebrow">CRM for coaching institutes and classes</p>
             <h1 className="h-xl">Run your institute like a <b>business</b>, not a mess.</h1>
             <p className="lead">Biometric attendance, fees, JEE/NEET/MHT-CET test papers, <a href="/#online-tests">online tests</a> and <a href="/#parent-app">your own parent app</a> — in one system built by people who run a coaching institute.</p>
             <div className="hero-ctas">
