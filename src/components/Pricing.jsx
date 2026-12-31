@@ -8,7 +8,7 @@ const PLANS = [
     id: 'starter', name: 'Starter', icon: '🌱', color: '#059669', colorSoft: 'rgba(5,150,105,0.10)', colorBorder: 'rgba(5,150,105,0.25)',
     monthlyBase: 799, annualBase: 649, popular: false, students: 'Up to 100 students', extra: '₹10/extra student',
     sms: '500 SMS/month', smsBadge: '+ 5,000 FREE intro SMS 🎁', biometric: '1 device', whatsapp: false, multiBranch: false,
-    features: ['Student & fee management', 'Biometric attendance (1 device)', '500 SMS/month', '5,000 intro SMS (one-time gift)', 'Parent SMS alerts', 'Fee due reminders', 'Test score notifications', 'Basic reports & dashboard'],
+    features: ['Student & fee management', 'Biometric attendance (1 device)', '500 SMS/month', '5,000 intro SMS (one-time gift)', 'Parent SMS alerts', 'Late and upcoming fees list', 'Test score notifications', 'Basic reports & dashboard'],
   },
   {
     id: 'growth', name: 'Growth', icon: '🚀', color: '#1a56db', colorSoft: 'rgba(26,86,219,0.12)', colorBorder: 'rgba(26,86,219,0.35)',
@@ -106,7 +106,7 @@ function PayButton({ plan }) {
 
 const SMS_USES = [
   ['Welcome every new student', '~100'],
-  ['Fee due reminders', '~2,000'],
+  ['Arrival and leaving messages', '~2,000'],
   ['Test result alerts', '~1,500'],
   ['Schedule and holiday updates', '~1,400'],
 ]

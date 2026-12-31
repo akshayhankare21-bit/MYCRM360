@@ -37,7 +37,7 @@ const TP_POINTS = [
   ['shuffle', 'No patterns to game', 'Answer options are shuffled, and reused questions get new numbers so students can’t memorise them.'],
   ['ruler', 'Diagrams and formulas', 'Physics figures, chemistry structures and maths notation print properly.'],
   ['chart', 'Question-level results', 'Enter marks per question. See each student’s weak chapters and topics.'],
-  ['book', 'Board past papers', 'A library of original CBSE board papers and marking schemes, also in the parent app.'],
+  ['book', 'Board past papers', 'A library of original CBSE board papers and marking schemes that your teachers open in the CRM.'],
 ]
 
 export function PaperDemo() {
@@ -152,7 +152,7 @@ export function ParentApp() {
           <div className="brandbox">
             <h4>White-label, fully branded</h4>
             <ul className="ticks">
-              {['Your name and logo on the Android home screen', 'Your colours, tagline and contact details inside', 'Edit details in the CRM — installed apps update', 'Board past papers library built in'].map((p) => <li key={p}><Icon name="check" size={18} stroke={2.4} />{p}</li>)}
+              {['Your name and logo on the Android home screen', 'Your colours, tagline and contact details inside', 'Edit details in the CRM — installed apps update', 'No password: parents sign in with their mobile number'].map((p) => <li key={p}><Icon name="check" size={18} stroke={2.4} />{p}</li>)}
             </ul>
           </div>
           <a href={startLink('parent-app')} className="btn btn-ink">Get your branded parent app</a>

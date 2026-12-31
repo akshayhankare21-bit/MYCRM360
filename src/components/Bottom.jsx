@@ -7,8 +7,8 @@ import { Logo } from './Top'
 import { useReveal } from '../reveal'
 
 const CMP = [
-  ['Fees', 'Follow-up from memory and random calls', 'Automatic reminders, predictable collection'],
-  ['Attendance', 'Registers that can be manipulated', 'Biometric, with instant parent alerts'],
+  ['Fees', 'Follow-up from memory and random calls', 'Late and upcoming instalments in one list'],
+  ['Attendance', 'Registers that can be manipulated', 'Biometric, with an SMS to parents on arrival'],
   ['Salaries', 'Calculated by hand every month', 'Worked out from staff attendance'],
   ['Test papers', 'Typed and photocopied late at night', 'Generated and checked in minutes'],
   ['Parents', 'Calling the office for basic updates', 'Checking everything in your app'],

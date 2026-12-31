@@ -57,7 +57,7 @@ export function Nav() {
 const FEED = [
   ['08:02', 'Aarav Mehta · in', 'SMS sent', 'ok'],
   ['08:05', 'Sneha Patil · in', 'SMS sent', 'ok'],
-  ['08:30', 'Rohan Kulkarni', 'Absent · parent alerted', 'bad'],
+  ['08:30', 'Rohan Kulkarni', 'Not in yet', 'bad'],
   ['09:10', 'Fee received · ₹12,000', 'Receipt #2148', 'info'],
 ]
 
